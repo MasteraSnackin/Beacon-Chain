@@ -8,88 +8,29 @@ BeaconChain is a comprehensive disaster family reunification system built on the
 -   **Problem**: Traditional family reunification systems are often slow, unreliable, and fail during emergencies. BeaconChain addresses this by providing a decentralized, resilient, and efficient solution.
 -   **Blockchain**: Algorand MainNet, chosen for its Pure Proof-of-Stake consensus, instant finality, low transaction costs, and high uptime.
 
+-   Beacon Chain Promotion Video
+https://youtu.be/if6CIeppYx0
+
+-   Beacon Chain Demo
+https://youtu.be/xUvufwBhb8E
+
+-   
+
 ## System Architecture
+<img width="1058" height="427" alt="Screenshot 2025-10-19 030701" src="https://github.com/user-attachments/assets/459120bc-f263-4696-8639-4c2e9a181e7f" />
 
-```mermaid
-graph TD
-    subgraph Frontend DApp (React)
-        A[Registration Form] --> B{Backend API};
-        C[QR Scanner] --> B;
-        D[Family Search] --> B;
-        E[Admin Dashboard] --> B;
-    end
 
-    subgraph Backend API (Python)
-        B --> F{Smart Contracts};
-        B --> G[IPFS];
-        B --> H[Notification Gateway];
-    end
-
-    subgraph Algorand Blockchain
-        F --> I[VictimRegistration Contract];
-        F --> J[EmergencyResponse Contract];
-        F --> K[FamilyMatching Contract];
-        I --> L[ASA (Victim ID)];
-        I --> M[Box Storage (Profile)];
-        J --> M;
-        K --> M;
-    end
-
-    style Frontend DApp fill:#cde4ff
-    style Backend API fill:#d5e8d4
-    style Algorand Blockchain fill:#f8cecc
-```
 
 ## Workflows
 
 ### Registration Workflow
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant Frontend
-    participant Backend
-    participant IPFS
-    participant Algorand
-
-    User->>Frontend: Fills out registration form
-    Frontend->>Backend: Submits victim data and photos
-    Backend->>IPFS: Stores encrypted photos
-    IPFS-->>Backend: Returns photo hashes
-    Backend->>Algorand: Calls VictimRegistration contract
-    Algorand->>Algorand: Creates unique ASA (Victim ID)
-    Algorand->>Algorand: Stores profile in Box Storage
-    Algorand-->>Backend: Returns Victim ID
-    Backend-->>Frontend: Confirms registration
-    Frontend-->>User: Displays Victim ID and QR code
-```
+<img width="877" height="555" alt="image" src="https://github.com/user-attachments/assets/a3515f05-95ee-4da4-9a7f-fa87a41bad0f" />
 
 ### Emergency Scan Workflow
 
-```mermaid
-sequenceDiagram
-    participant Responder
-    participant Frontend
-    participant Backend
-    participant Algorand
-    participant NotificationGateway
+<img width="868" height="462" alt="image" src="https://github.com/user-attachments/assets/c37cbcbe-8652-4d7b-99d3-e5d1674eaab6" />
 
-    Responder->>Frontend: Scans victim's QR code
-    Frontend->>Backend: Sends encrypted QR data
-    Backend->>Backend: Decrypts QR to get Victim ID
-    Backend->>Algorand: Calls EmergencyResponse contract
-    Algorand-->>Backend: Returns victim profile
-    Backend-->>Frontend: Displays victim profile
-    Frontend-->>Responder: Shows victim information
-    
-    par
-        Backend->>Algorand: Calls FamilyMatching contract
-        Algorand-->>Backend: Confirms notification log
-    and
-        Backend->>NotificationGateway: Sends notification
-        NotificationGateway-->>User: Delivers SMS/email
-    end
-```
 
 ## Key Features
 
